@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iMPROVE — Умная NFC-визитка</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f3f6ff;--card:#fff;--tx:#111827;--mu:#6b7280;--bl:#2563eb;--ln:#e5e7eb;--soft:#f3f6ff}
+body.dark{--bg:#0b1020;--card:#151b2e;--tx:#f3f4f6;--mu:#9ca3af;--ln:#252d45;--soft:#1b2340}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:480px;margin:0 auto;padding:16px}
+.hide{display:none!important}
+.logo{display:block;margin:14px auto 0;width:170px;max-width:55%;height:auto}
+.src{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;margin:4px auto 0;padding:7px 16px;border:1px solid var(--ln);border-radius:99px;background:var(--soft);color:var(--bl);font-size:13px;font-weight:700}
+.src span{width:10px;height:10px;border-radius:50%;background:#6b8cf0}
+body.dark .logo{background:#fff;border-radius:20px;padding:10px}
+h1{font-size:27px;font-weight:800;text-align:center;margin:6px 0 6px}
+.sub{color:var(--mu);text-align:center;margin:0 0 10px}
+.ph{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--bl);font-weight:800;font-size:24px;text-decoration:none;margin:8px 0 18px}
+.btn{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px;margin:0 0 13px;border:0;border-radius:20px;color:#fff;font-family:inherit;font-weight:700;font-size:20px;line-height:1.2;text-decoration:none;cursor:pointer;box-shadow:0 10px 18px -8px var(--sh,rgba(0,0,0,.3))}
+.btn b{flex:1;text-align:left}
+.btn i{font-style:normal;font-weight:400;font-size:30px;opacity:.9}
+.ic{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
+.ic svg{width:26px;height:26px}
+.wa{background:#25d366;--sh:rgba(37,211,102,.7)}.gis{background:#1ab01a;--sh:rgba(26,176,26,.7)}.ig{background:linear-gradient(135deg,#f9a12b,#e1306c 55%,#7c3aed);--sh:rgba(225,48,108,.6)}.tt{background:#111}
+.gis .ic{background:#fff;color:#1ab01a;font-size:13px;font-weight:800}
+.sv{background:var(--card);color:var(--bl);border:2px solid var(--bl);box-shadow:none}
+.sv .ic{background:var(--soft)}
+.box{background:var(--card);border-radius:24px;padding:20px;margin:0 0 16px;box-shadow:0 6px 20px rgba(37,99,235,.08)}
+.box h2{margin:0 0 6px;font-size:20px;font-weight:800}
+.mu{color:var(--mu)}
+.c{text-align:center}
+.stars{display:flex;justify-content:center;gap:6px;margin:14px 0 4px}
+.stars button{background:none;border:0;font-size:46px;line-height:1;color:#d1d5db;padding:0 2px;cursor:pointer}
+.stars button.on{color:#f59e0b}
+textarea,input{width:100%;padding:14px;border:1px solid var(--ln);border-radius:14px;background:var(--soft);color:var(--tx);font:inherit;margin:6px 0 12px}
+label{font-weight:600;font-size:14px}
+.pri{display:block;width:100%;padding:14px;border:0;border-radius:14px;background:var(--bl);color:#fff;font:inherit;font-weight:800;text-align:center;text-decoration:none;cursor:pointer;margin:0 0 8px}
+.sec{background:var(--soft);color:var(--tx)}
+.own{display:block;margin:18px auto 6px;background:none;border:0;color:var(--mu);font:inherit;font-size:14px;cursor:pointer}
+.err{color:#dc2626;font-size:14px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.grid .box{margin:0;padding:16px}
+.num{font-size:38px;font-weight:800;line-height:1.1}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;background:#dcfce7;color:#166534;font-size:13px;font-weight:800;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:12px;color:var(--mu);text-align:right;padding:6px 4px}
+td{padding:10px 4px;text-align:right;border-top:1px solid var(--ln)}
+th:first-child,td:first-child{text-align:left}
+.ev{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--ln);font-size:14px}
+code{display:block;word-break:break-all;background:var(--soft);padding:12px;border-radius:12px;font-size:13px;margin:6px 0 10px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.rt{display:flex;gap:8px;margin:12px 0}
+.rt div{flex:1;background:var(--soft);border-radius:12px;padding:8px 0;text-align:center;font-size:13px;color:#f59e0b;font-weight:800}
+.rt b{display:block;font-size:20px;color:var(--tx)}
+#qr{background:#fff;padding:14px;border-radius:14px;width:fit-content;margin:14px auto}
+.pc{text-align:center;border:2px dashed var(--ln);border-radius:20px;padding:18px}
+@media print{.np{display:none!important}body{background:#fff;color:#000}.pc{border:0}}
+</style>
+</head>
+<body>
+<main><div id="pub"></div><div id="adm" class="hide"></div></main>
+<script>
+// ===== НАСТРОЙКИ БИЗНЕСА — меняйте только этот файл =====
+window.CARD = {
+  slug: "urban-shashlyk",        // уникальное имя латиницей (не менять после запуска)
+
+  name: "Urban",
+  description: "Самые лучшие шашлыки",
+  phone: "+77080156363",
+  address: "шоссе Коргалжын 37",
+
+  // Пустая ссылка = кнопки на странице нет.
+  twogis: "",                    // ← ВСТАВЬТЕ ссылку на страницу Urban в 2ГИС (вида https://2gis.kz/astana/firm/...)
+  instagram: "https://www.instagram.com/urban_shashlyk",
+  tiktok: "https://www.tiktok.com/@urban_shashlyk",
+
+  theme: "light",                // стартовый вид: "light" или "dark" (владелец меняет в кабинете)
+  accent: "",                    // необязательно: свой цвет кнопок и номера, например "#e8590c"
+
+  // Секретный код для первого создания логина и пароля в кабинете. Знаете только вы.
+  setupCode: "urban-k7x4m9",
+
+  // Общая статистика и тема для всех телефонов — см. README, шаг 4.
+  firebase: { projectId: "", apiKey: "" }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const C=window.CARD;
+if(!C){document.body.innerHTML='<p style="padding:20px">Не найден файл config.js</p>';throw 0}
+const $=s=>document.querySelector(s),K=k=>k+'_'+C.slug;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const applyTheme=t=>document.body.classList.toggle('dark',t==='dark');
+let cachedTheme=null;try{cachedTheme=localStorage.getItem(K('theme'))}catch(e){}
+applyTheme(cachedTheme||C.theme);
+if(C.accent)document.documentElement.style.setProperty('--bl',C.accent);
+document.title=C.name+' — iMPROVE';
+
+/* ---------- хранилище событий ---------- */
+const FB=C.firebase&&C.firebase.projectId&&C.firebase.apiKey?C.firebase:null;
+const base=FB&&`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/ev_${C.slug.replace(/[^\w-]/g,'')}`;
+const qs=new URLSearchParams(location.search).get('s');
+const src=qs==='nfc'||qs==='qr'?qs:'direct';
+const dev=(u=>/Android/i.test(u)?'Android':/iPhone|iPad/i.test(u)?'iPhone':/Windows/i.test(u)?'Windows':/Mac/i.test(u)?'Mac':'Другое')(navigator.userAgent);
+const lget=()=>{try{return JSON.parse(localStorage.getItem(K('ev'))||'[]')}catch(e){return[]}};
+const lput=e=>{try{const a=lget();a.unshift(e);localStorage.setItem(K('ev'),JSON.stringify(a.slice(0,500)))}catch(x){}};
+function log(k,x){
+  const e=Object.assign({t:Date.now(),k:k,s:src,d:dev},x||{});
+  if(!FB)return lput(e);
+  const f={};for(const n in e)f[n]=typeof e[n]==='number'?{integerValue:String(e[n])}:{stringValue:String(e[n])};
+  fetch(base+'?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:f}),keepalive:true}).catch(()=>lput(e));
+}
+async function load(){
+  if(!FB)return lget();
+  const r=await fetch(base+'?key='+FB.apiKey+'&pageSize=300&orderBy='+encodeURIComponent('t desc'));
+  if(!r.ok)throw new Error('Firebase: '+r.status);
+  const j=await r.json();
+  return (j.documents||[]).map(d=>{const o={};for(const n in d.fields){const v=d.fields[n];o[n]=v.integerValue!==undefined?+v.integerValue:v.stringValue}return o});
+}
+
+const cfgUrl=FB&&base.replace('/ev_','/cfg_')+'/theme';
+const keepTheme=t=>{try{localStorage.setItem(K('theme'),t)}catch(e){}};
+if(FB)fetch(cfgUrl+'?key='+FB.apiKey).then(r=>r.ok?r.json():null).then(j=>{const t=j&&j.fields&&j.fields.v&&j.fields.v.stringValue;if(t){applyTheme(t);keepTheme(t)}}).catch(()=>{});
+async function saveTheme(t){
+  applyTheme(t);keepTheme(t);
+  if(!FB)return false;
+  const r=await fetch(cfgUrl+'?key='+FB.apiKey+'&updateMask.fieldPaths=v',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{v:{stringValue:t}}})});
+  return r.ok;
+}
+
+/* ---------- публичная страница ---------- */
+const I={
+wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.4-4.2A8.500 8.500 0 1 1 8 19.200z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l1-1.500-2-1-1 .8c-1-.5-2-1.500-2.500-2.500l.8-1-1-2z"/></svg>',
+ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r=".7"/></svg>',
+tt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M14 4v10.500a3.500 3.500 0 1 1-3.500-3.500M14 4c.4 2.500 2 4 4.500 4.200"/></svg>',
+sv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="8" r="3.500"/><path d="M3.500 20c0-3.500 3-6 6.500-6s6.500 2.500 6.500 6M19 8v6M16 11h6"/></svg>'};
+const digits=(C.phone||'').replace(/\D/g,'');
+const intl=digits.length===11&&digits[0]==='8'?'7'+digits.slice(1):digits;
+const fmtPhone=()=>/^7\d{10}$/.test(intl)?'+7 '+intl.slice(1,4)+' '+intl.slice(4,7)+' '+intl.slice(7,9)+' '+intl.slice(9):C.phone;
+const lk=(v,b)=>!v?'':/^https?:\/\//i.test(v)?v:b+v.replace(/^@/,'');
+
+function pub(){
+  const links=[
+    ['wa',intl&&'https://wa.me/'+intl,'wa','Написать в WhatsApp',I.wa],
+    ['2gis',C.twogis,'gis','Мы в 2ГИС','2ГИС'],
+    ['ig',lk(C.instagram,'https://instagram.com/'),'ig','Instagram',I.ig],
+    ['tt',lk(C.tiktok,'https://www.tiktok.com/@'),'tt','TikTok',I.tt]
+  ].filter(x=>x[1]);
+  $('#pub').innerHTML=
+    '<div class="src"><span></span>Источник визита: '+SN[src]+'</div>'+
+    '<img class="logo" src="logo.png" alt="iMPROVE">'+
+    '<h1>'+esc(C.name)+'</h1><p class="sub">'+esc(C.description)+'</p>'+
+    (C.address?'<p class="sub">📍 '+esc(C.address)+'</p>':'')+
+    '<a class="ph" href="tel:'+esc((C.phone||'').replace(/[^\d+]/g,''))+'"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>'+esc(fmtPhone())+'</a>'+
+    links.map(l=>'<a class="btn '+l[2]+'" data-k="'+l[0]+'" href="'+esc(l[1])+'" target="_blank" rel="noopener"><span class="ic">'+l[4]+'</span><b>'+l[3]+'</b><i>›</i></a>').join('')+
+    '<button class="btn sv" id="save"><span class="ic">'+I.sv+'</span><b>Сохранить контакт</b><i>›</i></button>'+
+    '<div class="box" id="rate"><h2 class="c">Как вам у нас?</h2><p class="mu c" style="margin:0">Оцените, пожалуйста — это важно для нас</p>'+
+    '<div class="stars">'+[1,2,3,4,5].map(n=>'<button data-n="'+n+'" aria-label="'+n+'">★</button>').join('')+'</div></div>'+
+    '<button class="own" id="own">🔒 Вход для владельца</button>';
+  $('#own').onclick=()=>{location.hash='#admin'};
+  $('#save').onclick=saveContact;
+  $('#rate .stars').onclick=e=>{
+    const n=+(e.target.dataset||{}).n;if(!n)return;
+    document.querySelectorAll('#rate .stars button').forEach((b,i)=>b.classList.toggle('on',i<n));
+    log('rate',{v:n});
+    setTimeout(()=>afterRate(n),350);
+  };
+}
+function afterRate(n){
+  const b=$('#rate');
+  if(n>=4){
+    b.innerHTML='<h2 class="c">Спасибо за оценку! 🎉</h2>'+(C.twogis?'<p class="mu c">Поделитесь отзывом — это поможет другим найти нас</p><a class="pri" data-k="2gis" href="'+esc(C.twogis)+'" target="_blank" rel="noopener">Оставить отзыв в 2ГИС</a>':'');
+  }else{
+    b.innerHTML='<h2 class="c">Нам жаль, что так вышло</h2><p class="mu c" style="margin:0">Расскажите, что улучшить — отзыв увидит только владелец</p><textarea id="fbt" rows="3" maxlength="500" placeholder="Ваш отзыв"></textarea><button class="pri" id="fbs">Отправить</button>';
+    $('#fbs').onclick=()=>{log('fb',{v:n,m:$('#fbt').value.trim().slice(0,500)});b.innerHTML='<h2 class="c">Спасибо! Мы всё прочитаем 🙏</h2>'};
+  }
+}
+function saveContact(){
+  const v=['BEGIN:VCARD','VERSION:3.0','FN:'+C.name,'ORG:'+C.name,'TEL;TYPE=CELL:+'+intl,'NOTE:'+C.description,'URL:'+location.origin+location.pathname];
+  if(C.address)v.push('ADR;TYPE=WORK:;;'+C.address+';;;;');
+  v.push('END:VCARD');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([v.join('\r\n')],{type:'text/vcard'}));
+  a.download=C.slug+'.vcf';document.body.appendChild(a);a.click();a.remove();
+  log('save');
+}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#pub [data-k]');if(a)log(a.dataset.k)});
+
+/* ---------- вход владельца ---------- */
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const auth=()=>{try{return JSON.parse(localStorage.getItem(K('auth')))}catch(e){return null}};
+const back='<button class="pri sec np" id="back" style="width:auto;display:inline-block;padding:10px 16px">← Назад к визитке</button>';
+const EL={visit:'Зашёл на страницу',wa:'Нажал WhatsApp','2gis':'Нажал 2ГИС',ig:'Нажал Instagram',tt:'Нажал TikTok',save:'Сохранил контакт',rate:'Оценка',fb:'Оставил отзыв'};
+const SN={nfc:'NFC-карта',qr:'QR-код',direct:'Прямая ссылка'};
+const fmt=t=>{const d=new Date(t),p=n=>String(n).padStart(2,'0');return p(d.getDate())+'.'+p(d.getMonth()+1)+', '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())};
+
+async function adm(){
+  const A=$('#adm'),a=auth(),ok=sessionStorage.getItem(K('ok'));
+  const go=()=>{$('#back').onclick=()=>{location.hash=''}};
+  if(!a){
+    A.innerHTML=back+'<div class="box"><h2>Создайте доступ в кабинет</h2><p class="mu">Первый вход: придумайте логин и пароль. Они сохранятся на этом устройстве.</p>'+
+    '<form id="f" autocomplete="off"><label>Код настройки (из config.js)</label><input id="sc" type="password" autocomplete="off">'+
+    '<label>Логин</label><input id="u" autocomplete="off" autocapitalize="off">'+
+    '<label>Пароль (от 6 символов)</label><input id="p" type="password" autocomplete="new-password">'+
+    '<label>Повторите пароль</label><input id="p2" type="password" autocomplete="new-password">'+
+    '<p class="err" id="e"></p><button class="pri">Сохранить и войти</button></form></div>';
+    go();
+    $('#f').onsubmit=async ev=>{
+      ev.preventDefault();const e=$('#e'),u=$('#u').value.trim().toLowerCase(),p=$('#p').value;
+      if(!C.setupCode)return e.textContent='В config.js не задан setupCode.';
+      if($('#sc').value!==C.setupCode)return e.textContent='Неверный код настройки.';
+      if(u.length<3)return e.textContent='Логин — минимум 3 символа.';
+      if(p.length<6)return e.textContent='Пароль — минимум 6 символов.';
+      if(p!==$('#p2').value)return e.textContent='Пароли не совпадают.';
+      try{localStorage.setItem(K('auth'),JSON.stringify({u:u,h:await sha(C.slug+':'+p)}))}catch(x){return e.textContent='Не удалось сохранить: включите хранение данных сайта в браузере.'}
+      sessionStorage.setItem(K('ok'),1);adm();
+    };
+    return;
+  }
+  if(!ok){
+    A.innerHTML=back+'<div class="box c"><h2>Вход в кабинет</h2><p class="mu">Введите логин и пароль владельца</p>'+
+    '<form id="f" style="text-align:left" autocomplete="off"><label>Логин</label><input id="u" autocomplete="off" autocapitalize="off">'+
+    '<label>Пароль</label><input id="p" type="password" autocomplete="current-password">'+
+    '<p class="err" id="e"></p><button class="pri">Войти в кабинет</button></form>'+
+    '<button class="own" id="rs">Забыли пароль?</button></div>';
+    go();
+    $('#f').onsubmit=async ev=>{
+      ev.preventDefault();
+      if($('#u').value.trim().toLowerCase()===a.u&&await sha(C.slug+':'+$('#p').value)===a.h){sessionStorage.setItem(K('ok'),1);adm()}
+      else $('#e').textContent='Неверный логин или пароль.';
+    };
+    $('#rs').onclick=()=>{
+      if(!C.setupCode)return alert('Задайте setupCode в config.js');
+      if(prompt('Введите код настройки из config.js')===C.setupCode){localStorage.removeItem(K('auth'));sessionStorage.removeItem(K('ok'));adm()}
+    };
+    return;
+  }
+  A.innerHTML=back+'<div class="box c mu">Загрузка…</div>';go();
+  let ev;try{ev=await load()}catch(x){A.innerHTML=back+'<div class="box"><p class="err">Не удалось загрузить статистику: '+esc(x.message)+'</p></div>';return go()}
+  dash(ev);
+}
+
+function dash(ev){
+  const A=$('#adm'),z=()=>({v:0,wa:0,g:0,ig:0,tt:0,sv:0}),T=z(),S={nfc:z(),qr:z(),direct:z()},m={visit:'v',wa:'wa','2gis':'g',ig:'ig',tt:'tt',save:'sv'};
+  const R=[0,0,0,0,0,0];
+  ev.forEach(e=>{const f=m[e.k];if(f){T[f]++;(S[e.s]||S.direct)[f]++}if(e.k==='rate'&&e.v>=1&&e.v<=5)R[e.v]++});
+  const fb=ev.filter(e=>e.k==='fb');
+  const url=location.origin+location.pathname,bad=!/^https?:$/.test(location.protocol);
+  const cards=[['Всего заходов',T.v,'#2563eb'],['WhatsApp',T.wa,'#25d366'],['2ГИС',T.g,'#1ab01a'],['Instagram',T.ig,'#e1306c'],['TikTok',T.tt,'var(--tx)'],['Сохранили контакт',T.sv,'#7c3aed']];
+  const nets=[C.twogis&&'2ГИС',C.instagram&&'Instagram',C.tiktok&&'TikTok','WhatsApp'].filter(Boolean).join(' · ');
+  A.innerHTML=back+
+  '<div class="box np"><h2>Кабинет владельца <span class="tag">Активна</span></h2><p class="mu" style="margin:0 0 10px">'+esc(C.name)+' · статистика касаний NFC и сканов QR'+(FB?'':'<br>Данные хранятся на этом устройстве')+'</p><button class="pri sec" id="out" style="width:auto;display:inline-block;padding:10px 16px">Выйти</button></div>'+
+  '<div class="grid np">'+cards.map(c=>'<div class="box"><div class="mu">'+c[0]+'</div><div class="num" style="color:'+c[2]+'">'+c[1]+'</div></div>').join('')+'</div>'+
+  '<div class="box np"><h2>Статистика по источникам</h2><table><tr><th>ИСТОЧНИК</th><th>ЗАХОДЫ</th><th>WA</th><th>2ГИС</th><th>IG</th><th>TT</th></tr>'+
+  ['nfc','qr','direct'].map(k=>'<tr><td>'+SN[k]+'</td><td><b>'+S[k].v+'</b></td><td>'+S[k].wa+'</td><td>'+S[k].g+'</td><td>'+S[k].ig+'</td><td>'+S[k].tt+'</td></tr>').join('')+'</table></div>'+
+  '<div class="box np"><h2>Оценки</h2><div class="rt">'+[5,4,3,2,1].map(n=>'<div>'+n+'★<b>'+R[n]+'</b></div>').join('')+'</div>'+
+  '<h2 style="margin-top:16px">Личные отзывы (1–3 звезды): '+fb.length+'</h2>'+
+  (fb.length?fb.map(e=>'<div class="ev" style="display:block"><b style="color:#f59e0b">'+esc(e.v)+'★</b> <span class="mu">'+fmt(e.t)+'</span><div>'+esc(e.m||'(без текста)')+'</div></div>').join(''):'<p class="mu c">Негативных отзывов пока нет — отличная работа!</p>')+'</div>'+
+  '<div class="box np"><h2>Кто заходил и нажимал</h2>'+(ev.length?ev.slice(0,20).map(e=>'<div class="ev"><div><b>'+esc(EL[e.k]||e.k)+(e.k==='rate'?' '+esc(e.v)+'★':'')+'</b><br><span class="mu">'+fmt(e.t)+' · '+esc(e.d)+'</span></div><div>'+(SN[e.s]||SN.direct)+'</div></div>').join(''):'<p class="mu">Пока нет событий.</p>')+'</div>'+
+  '<div class="box np"><h2>Оформление визитки</h2><p class="mu" id="tm" style="margin:0 0 10px">Выберите вид страницы для клиентов</p><div class="row"><button class="pri" id="tl">☀️ Светлая</button><button class="pri" id="td">🌙 Тёмная</button></div></div>'+
+  '<div class="box np"><h2>Ссылки для NFC Tools и QR-кода</h2>'+(bad?'<p class="err">Сайт открыт не с https-адреса хостинга — ссылки ниже будут неверными. Откройте сайт по его постоянному адресу.</p>':'')+
+  '<p class="mu">Запишите первую ссылку в чип через NFC Tools (Запись → URL), QR распечатайте на стойку.</p>'+
+  '<b>1. Ссылка для NFC-метки</b><code id="l1">'+esc(url+'?s=nfc')+'</code><button class="pri" data-c="l1">Копировать ссылку NFC</button>'+
+  '<b>2. Ссылка для QR-кода</b><code id="l2">'+esc(url+'?s=qr')+'</code><button class="pri" data-c="l2" style="background:#4f46e5">Копировать ссылку QR</button></div>'+
+  '<div class="box"><div class="pc"><b style="color:var(--bl)">iMPROVE · УМНАЯ ВИЗИТКА</b><h2 style="margin:6px 0 2px">'+esc(C.name)+'</h2><div class="mu">'+esc(C.description)+'</div><div id="qr"></div><b>Наведите камеру телефона на QR-код</b><div class="mu">'+esc(nets)+' · Отзыв</div></div>'+
+  '<div class="np" style="margin-top:12px"><button class="pri" id="pr" style="background:#111827">🖨️ Распечатать / Сохранить PDF</button><button class="pri sec" id="dl">⬇️ Скачать QR-картинку (PNG)</button></div></div>';
+  $('#back').onclick=()=>{location.hash=''};
+  const mark=()=>{const d=document.body.classList.contains('dark');$('#tl').className='pri'+(d?' sec':'');$('#td').className='pri'+(d?'':' sec')};mark();
+  [['#tl','light'],['#td','dark']].forEach(x=>$(x[0]).onclick=async()=>{
+    const ok=await saveTheme(x[1]).catch(()=>false);mark();
+    $('#tm').textContent=ok?'Сохранено — клиенты увидят новый вид сразу':FB?'Не удалось сохранить на сервере — проверьте правила Firebase':'Изменилось только на этом телефоне. Чтобы тему видели клиенты, подключите Firebase (README, шаг 4)';
+  });
+  $('#out').onclick=()=>{sessionStorage.removeItem(K('ok'));adm()};
+  A.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const t=$('#'+b.dataset.c).textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Скопировано ✓'}).catch(()=>{const r=document.createRange();r.selectNode($('#'+b.dataset.c));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Выделено — нажмите «Копировать»'})});
+  if(window.QRCode)new QRCode($('#qr'),{text:url+'?s=qr',width:260,height:260,correctLevel:QRCode.CorrectLevel.M});
+  else $('#qr').textContent='QR не загрузился — проверьте интернет';
+  $('#pr').onclick=()=>window.print();
+  $('#dl').onclick=()=>{
+    const cv=$('#qr canvas');if(!cv)return alert('QR ещё не готов');
+    const s=cv.width+60,c=document.createElement('canvas');c.width=c.height=s;
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,s,s);x.drawImage(cv,30,30);
+    const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='qr-'+C.slug+'.png';a.click();
+  };
+}
+
+/* ---------- маршрутизация ---------- */
+function route(){
+  const isA=location.hash==='#admin';
+  $('#pub').classList.toggle('hide',isA);$('#adm').classList.toggle('hide',!isA);
+  scrollTo(0,0);
+  if(isA)adm();
+}
+pub();
+if(location.hash!=='#admin'&&!sessionStorage.getItem(K('v'))){sessionStorage.setItem(K('v'),1);log('visit')}
+addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
